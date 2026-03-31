@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KernelCraft — Rebuttal Materials</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans', sans-serif; }
+    .publication-logo { height: 72px; margin-bottom: 0.75rem; }
+    .figure-card { border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: box-shadow 0.2s; }
+    .figure-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+    .figure-card img { width: 100%; display: block; cursor: pointer; }
+    .figure-card .card-footer { background: #fafafa; }
+    .figure-card .card-footer a { font-size: 0.85rem; }
+    .section-divider { border: none; border-top: 1px solid #e0e0e0; margin: 0; }
+    .section-anchor { scroll-margin-top: 2rem; }
+    footer a { color: #4a4a4a; text-decoration: underline; }
+    /* TOC styling */
+    .toc { display: inline-block; text-align: left; background: #f9f9f9; border-radius: 8px; padding: 1rem 1.5rem; }
+    .toc a { color: #3273dc; }
+    .toc a:hover { text-decoration: underline; }
+    .toc li { margin-bottom: 0.3rem; }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero is-small">
+  <div class="hero-body has-text-centered">
+    <div class="container is-max-desktop">
+      <img src="assets/logo.png" alt="Logo" class="publication-logo">
+      <h1 class="title is-3">KernelCraft — Rebuttal Materials</h1>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Table of Contents -->
+<section class="section pt-5 pb-4">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-narrow">
+        <div class="toc">
+          <p class="has-text-weight-bold mb-2">Tables</p>
+          <ul style="list-style: none; padding-left: 0;">
+            <li><a href="#tab1">Table 1</a> &mdash; Tool Ablation</li>
+            <li><a href="#tab2">Table 2</a> &mdash; ISA Documentation Ablation</li>
+            <li><a href="#tab3">Table 3</a> &mdash; Baseline Comparison</li>
+            <li><a href="#tab4">Table 4</a> &mdash; Prompt Engineering Ablation</li>
+            <li><a href="#tab5">Table 5</a> &mdash; Tolerance Comparison</li>
+            <li><a href="#tab6">Table 6</a> &mdash; Input Robustness Evaluation</li>
+            <li><a href="#tab7">Table 7</a> &mdash; PLENA ISA Instruction Count</li>
+            <li><a href="#tab8">Table 8</a> &mdash; RISC-V ISA Instruction Count</li>
+            <li><a href="#tab9">Table 9</a> &mdash; SASS</li>
+          </ul>
+        </div>
+      </div>
+      <div class="column is-narrow">
+        <div class="toc">
+          <p class="has-text-weight-bold mb-2">Figures</p>
+          <ul style="list-style: none; padding-left: 0;">
+            <li><a href="#fig1">Figure 1</a> &mdash; Coral NPU Error Breakdown by Model</li>
+            <li><a href="#fig2">Figure 2</a> &mdash; Coral NPU Error Breakdown by Complexity Level</li>
+            <li><a href="#fig3">Figure 3</a> &mdash; PLENA Error Breakdown by Model</li>
+            <li><a href="#fig4">Figure 4</a> &mdash; PLENA Error Breakdown by Complexity Level</li>
+            <li><a href="#fig5">Figure 5</a> &mdash; Coral NPU Tool Usage by Task Complexity</li>
+            <li><a href="#fig6">Figure 6</a> &mdash; PLENA Tool Usage by Task Complexity</li>
+            <li><a href="#fig7">Figure 7</a> &mdash; PLENA Tool Usage per Task</li>
+            <li><a href="#fig8">Figure 8</a> &mdash; ISA Documentation Ablation Visualization</li>
+            <li><a href="#fig9">Figure 9</a> &mdash; Scaling Analysis (PLENA)</li>
+            <li><a href="#fig10">Figure 10</a> &mdash; Scaling Analysis (Coral NPU)</li>
+            <li><a href="#fig11">Figure 11</a> &mdash; Scaling Analysis (AMD NPU)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Table 1: Tool Ablation -->
+<section id="tab1" class="section section-anchor">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Table 1: Tool ablation on PLENA with GPT-5.2. Each ablation removes one tool while keeping all others. Fractions denote pass rate over tested configurations.</h2>
+    <div class="columns is-centered">
+      <div class="column is-5">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="tables/tool_ablation.png" target="_blank">
+              <figure class="image">
+                <img src="tables/tool_ablation.png" alt="Table 1">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Table 1</strong></p>
+            <a class="card-footer-item" href="tables/tool_ablation.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Table 2: ISA Documentation Ablation -->
+<section id="tab2" class="section section-anchor hero is-light">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Table 2: ISA documentation depth ablation with GPT-5.2 (5 runs per task). Only isa_spec.md is replaced; other docs are held constant. D1/D2/D3 represent increasing documentation density (tokens per instruction) from low to high.</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="tables/isa_ablation.png" target="_blank">
+              <figure class="image">
+                <img src="tables/isa_ablation.png" alt="Table 2">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Table 2</strong></p>
+            <a class="card-footer-item" href="tables/isa_ablation.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Table 3: Baseline Comparison -->
+<section id="tab3" class="section section-anchor">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Table 3: KernelCraft against several baselines. Each cell shows speedup against Compiler -O2 baseline; X indicates the agent never succeeds.</h2>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="tables/baseline_comparison.png" target="_blank">
+              <figure class="image">
+                <img src="tables/baseline_comparison.png" alt="Table 3">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Table 3</strong></p>
+            <a class="card-footer-item" href="tables/baseline_comparison.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Table 4: Prompt Engineering Ablation -->
+<section id="tab4" class="section section-anchor hero is-light">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Table 4: Prompt engineering ablation with GPT-5.2 (5 configurations per task).</h2>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="tables/prompt_ablation.png" target="_blank">
+              <figure class="image">
+                <img src="tables/prompt_ablation.png" alt="Table 4">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Table 4</strong></p>
+            <a class="card-footer-item" href="tables/prompt_ablation.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Table 5: Tolerance Comparison -->
+<section id="tab5" class="section section-anchor">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Table 5: Tolerance comparison on four functionally correct GEMM kernels (GPT-5.2). Match rate = percentage of element-wise output values within tolerance to Ground Truth.</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="tables/tolerance_comparison.png" target="_blank">
+              <figure class="image">
+                <img src="tables/tolerance_comparison.png" alt="Table 5">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Table 5</strong></p>
+            <a class="card-footer-item" href="tables/tolerance_comparison.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Table 6: Input Robustness Evaluation -->
+<section id="tab6" class="section section-anchor hero is-light">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Table 6: Input robustness evaluation on three functionally correct PLENA kernels (GPT-5.2).</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="tables/robustness_table.png" target="_blank">
+              <figure class="image">
+                <img src="tables/robustness_table.png" alt="Table 6">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Table 6</strong></p>
+            <a class="card-footer-item" href="tables/robustness_table.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Table 7: PLENA ISA Instruction Count -->
+<section id="tab7" class="section section-anchor">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Table 7: Instruction coverage percentage per ISA extension for PLENA.</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="tables/plena_isa_count.png" target="_blank">
+              <figure class="image">
+                <img src="tables/plena_isa_count.png" alt="Table 7">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Table 7</strong></p>
+            <a class="card-footer-item" href="tables/plena_isa_count.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Table 8: RISC-V ISA Instruction Count -->
+<section id="tab8" class="section section-anchor hero is-light">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Table 8: Instruction coverage percentage per ISA extension for each workload for RISC-V ISA used in CoralNPU.</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="tables/riscv_isa_count.png" target="_blank">
+              <figure class="image">
+                <img src="tables/riscv_isa_count.png" alt="Table 8">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Table 8</strong></p>
+            <a class="card-footer-item" href="tables/riscv_isa_count.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Table 9: SASS -->
+<section id="tab9" class="section section-anchor">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Table 9: Nvidia SASS</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="tables/sass.png" target="_blank">
+              <figure class="image">
+                <img src="tables/sass.png" alt="Table 9">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Table 9</strong></p>
+            <a class="card-footer-item" href="tables/sass.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Figure 1: Coral NPU Error Breakdown by Model -->
+<section id="fig1" class="section section-anchor hero is-light">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Figure 1: Coral NPU: Error Breakdown by Model</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="assets/error_analysis/coral_error_model.png" target="_blank">
+              <figure class="image">
+                <img src="assets/error_analysis/coral_error_model.png" alt="Figure 1">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Figure 1</strong></p>
+            <a class="card-footer-item" href="assets/error_analysis/coral_error_model.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Figure 2: Coral NPU Error Breakdown by Complexity Level -->
+<section id="fig2" class="section section-anchor">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Figure 2: Coral NPU: Error Breakdown by Complexity Level</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="assets/error_analysis/coral_error_task_level.png" target="_blank">
+              <figure class="image">
+                <img src="assets/error_analysis/coral_error_task_level.png" alt="Figure 2">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Figure 2</strong></p>
+            <a class="card-footer-item" href="assets/error_analysis/coral_error_task_level.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Figure 3: PLENA Error Breakdown by Model -->
+<section id="fig3" class="section section-anchor hero is-light">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Figure 3: PLENA: Error Breakdown by Model</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="assets/error_analysis/plena_error_model.png" target="_blank">
+              <figure class="image">
+                <img src="assets/error_analysis/plena_error_model.png" alt="Figure 3">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Figure 3</strong></p>
+            <a class="card-footer-item" href="assets/error_analysis/plena_error_model.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Figure 4: PLENA Error Breakdown by Complexity Level -->
+<section id="fig4" class="section section-anchor">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Figure 4: PLENA: Error Breakdown by Complexity Level</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="assets/error_analysis/plena_error_task_level.png" target="_blank">
+              <figure class="image">
+                <img src="assets/error_analysis/plena_error_task_level.png" alt="Figure 4">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Figure 4</strong></p>
+            <a class="card-footer-item" href="assets/error_analysis/plena_error_task_level.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Figure 5: Coral NPU Tool Usage by Task Complexity -->
+<section id="fig5" class="section section-anchor hero is-light">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Figure 5: Tool Usage Distribution by Task Complexity (All Models, Coral NPU)</h2>
+    <div class="columns is-centered">
+      <div class="column is-12">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="assets/tools_analysis/coral_tool_usage_by_level_all_model.png" target="_blank">
+              <figure class="image">
+                <img src="assets/tools_analysis/coral_tool_usage_by_level_all_model.png" alt="Figure 5">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Figure 5</strong></p>
+            <a class="card-footer-item" href="assets/tools_analysis/coral_tool_usage_by_level_all_model.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Figure 6: PLENA Tool Usage by Task Complexity -->
+<section id="fig6" class="section section-anchor">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Figure 6: Tool Usage Distribution by Task Complexity (GPT-5.2, PLENA)</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="assets/tools_analysis/plena_gpt_tool_usage_by_level.png" target="_blank">
+              <figure class="image">
+                <img src="assets/tools_analysis/plena_gpt_tool_usage_by_level.png" alt="Figure 6">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Figure 6</strong></p>
+            <a class="card-footer-item" href="assets/tools_analysis/plena_gpt_tool_usage_by_level.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Figure 7: PLENA Tool Usage per Task -->
+<section id="fig7" class="section section-anchor hero is-light">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Figure 7: Tool Usage Distribution: Correct vs Failed per Task (GPT-5.2, PLENA)</h2>
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="assets/tools_analysis/plena_gpt_tool_use_by_task.png" target="_blank">
+              <figure class="image">
+                <img src="assets/tools_analysis/plena_gpt_tool_use_by_task.png" alt="Figure 7">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Figure 7</strong></p>
+            <a class="card-footer-item" href="assets/tools_analysis/plena_gpt_tool_use_by_task.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Figure 8: ISA Documentation Ablation Visualization -->
+<section id="fig8" class="section section-anchor">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Figure 8: ISA Documentation Ablation (GPT-5.2)</h2>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="assets/isa_ablation_visualizaiton.png" target="_blank">
+              <figure class="image">
+                <img src="assets/isa_ablation_visualizaiton.png" alt="Figure 8">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Figure 8</strong></p>
+            <a class="card-footer-item" href="assets/isa_ablation_visualizaiton.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Figure 9: Scaling Analysis -->
+<section id="fig9" class="section section-anchor hero is-light">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Figure 9: Scaling Analysis (PLENA)</h2>
+    <div class="columns is-centered">
+      <div class="column is-12">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="assets/scaling_analysis_plena.png" target="_blank">
+              <figure class="image">
+                <img src="assets/scaling_analysis_plena.png" alt="Figure 9">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Figure 9</strong></p>
+            <a class="card-footer-item" href="assets/scaling_analysis_plena.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Figure 10: Scaling Analysis (Coral NPU) -->
+<section id="fig10" class="section section-anchor">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Figure 10: Scaling Analysis (Coral NPU)</h2>
+    <div class="columns is-centered">
+      <div class="column is-12">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="assets/coral_scaling_analysis.png" target="_blank">
+              <figure class="image">
+                <img src="assets/coral_scaling_analysis.png" alt="Figure 10">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Figure 10</strong></p>
+            <a class="card-footer-item" href="assets/coral_scaling_analysis.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Figure 11: Scaling Analysis (AMD NPU) -->
+<section id="fig11" class="section section-anchor hero is-light">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-4">Figure 11: Scaling Analysis (AMD NPU)</h2>
+    <div class="columns is-centered">
+      <div class="column is-12">
+        <div class="card figure-card">
+          <div class="card-image">
+            <a href="assets/amd_scaling_analysis.png" target="_blank">
+              <figure class="image">
+                <img src="assets/amd_scaling_analysis.png" alt="Figure 11">
+              </figure>
+            </a>
+          </div>
+          <div class="card-footer">
+            <p class="card-footer-item"><strong>Figure 11</strong></p>
+            <a class="card-footer-item" href="assets/amd_scaling_analysis.png" download>
+              <span class="icon"><i class="fas fa-download"></i></span>&nbsp;Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="content has-text-centered">
+    <p class="is-size-7 has-text-grey">KernelCraft Rebuttal Materials</p>
+  </div>
+</footer>
+
+</body>
+</html>
